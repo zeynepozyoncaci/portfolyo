@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeynep Özyoncacı | Yazılım Mühendisi & Oyun Geliştirici</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07080a;
+            --surface: #0f1115;
+            --surface-hover: #15181f;
+            --border: rgba(255, 255, 255, 0.07);
+            --border-hover: rgba(255, 255, 255, 0.15);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent: #dcae1d; /* Elegant warm copper/gold */
+            --accent-muted: rgba(220, 174, 29, 0.08);
+            --accent-hover: #f3c233;
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-title: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --container-width: 1100px;
+            --sidebar-width: 320px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--text-secondary);
+            line-height: 1.75;
+            font-size: 0.95rem;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Subtle mesh background grid for tech-theme */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ambient subtle light glow */
+        body::after {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(220, 174, 29, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Layout */
+        .layout {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            gap: 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+            height: calc(100vh - 160px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: 20px;
+            padding-bottom: 20px;
+        }
+
+        .profile-info .tag {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .profile-info h1 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.15;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .profile-info h2 {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+        }
+
+        .profile-info .university-badge {
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: var(--text-secondary);
+        }
+
+        /* Navigation Spy Menu */
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            width: fit-content;
+        }
+
+        .nav-indicator {
+            width: 24px;
+            height: 1px;
+            background-color: var(--text-muted);
+            margin-right: 12px;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--text-primary);
+        }
+
+        .nav-item:hover .nav-indicator, .nav-item.active .nav-indicator {
+            width: 48px;
+            background-color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            color: var(--accent);
+        }
+
+        .nav-item.active .nav-indicator {
+            background-color: var(--accent);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .social-icon {
+            color: var(--text-muted);
+            transition: color 0.3s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icon:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Content Area */
+        .content {
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+
+        section {
+            padding-bottom: 90px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .section-number {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--accent);
+            opacity: 0.8;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .section-divider {
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* Typography Helper Classes */
+        .lead-paragraph {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .paragraph {
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .highlight-accent {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Skills Layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .skills-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .skills-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+        }
+
+        .skills-card h3 {
+            font-family: var(--font-title);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skills-card h3 svg {
+            color: var(--accent);
+        }
+
+        .badges-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-badge {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+            background: var(--accent-muted);
+        }
+
+        /* Currently learning layout */
+        .learning-box {
+            border-left: 2px solid var(--accent);
+            padding-left: 24px;
+            margin-top: 30px;
+        }
+
+        .learning-box h3 {
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+        }
+
+        .learning-list {
+            list-style: none;
+        }
+
+        .learning-item {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .learning-item::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .project-card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: rgba(220, 174, 29, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-visual {
+            width: 100%;
+            height: 100%;
+            min-height: 220px;
+            position: relative;
+            overflow: hidden;
+            border-right: 1px solid var(--border);
+            background: #000;
+        }
+
+        .project-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-visual iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .project-card:hover .project-visual img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-info h3 {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .project-tag {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--accent);
+            background: var(--accent-muted);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            width: fit-content;
+        }
+
+        .project-link svg {
+            transition: transform 0.3s ease;
+        }
+
+        .project-link:hover {
+            color: var(--accent);
+        }
+
+        .project-link:hover svg {
+            transform: translate(3px, -3px);
+        }
+
+        /* Fallback Visual styling */
+        .project-image-fallback {
+            transition: filter 0.3s ease;
+        }
+        
+        .project-card:hover .project-image-fallback {
+            filter: brightness(1.1);
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle glow in contact card */
+        .contact-box::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(220, 174, 29, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .contact-box p {
+            max-width: 500px;
+            margin: 0 auto 30px auto;
+        }
+
+        .email-copy-wrapper {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 8px 8px 16px;
+            max-width: 100%;
+            transition: border-color 0.3s ease;
+        }
+
+        .email-copy-wrapper:hover {
+            border-color: var(--border-hover);
+        }
+
+        .email-text {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--text-primary);
+            margin-right: 20px;
+            user-select: all;
+        }
+
+        .copy-btn {
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        .copy-btn svg {
+            stroke: currentColor;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 24px;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+                height: auto;
+                padding-top: 60px;
+                padding-bottom: 20px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-menu {
+                display: none; /* Hide vertical menu on tablet/mobile */
+            }
+
+            .social-links {
+                margin-top: 20px;
+            }
+
+            .content {
+                padding-top: 40px;
+                padding-bottom: 60px;
+            }
+
+            section {
+                padding-bottom: 60px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .project-card {
+                grid-template-columns: 1fr;
+            }
+
+            .project-visual {
+                height: 200px;
+                border-right: 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+
+            .contact-box {
+                padding: 40px 20px;
+            }
+
+            .email-copy-wrapper {
+                flex-direction: column;
+                gap: 12px;
+                padding: 16px;
+                width: 100%;
+            }
+
+            .email-text {
+                margin-right: 0;
+            }
+
+            .copy-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1b1d24;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #252833;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="layout">
+        
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="profile-info">
+                <span class="tag">Portfolyo</span>
+                <h1>Zeynep Özyoncacı</h1>
+                <h2>Yazılım Mühendisi & Oyun Geliştirici</h2>
+                <div class="university-badge">
+                    Beykent Üniversitesi • 4. Sınıf
+                </div>
+                
+                <!-- Navigation menu (Only on desktop) -->
+                <nav class="nav-menu">
+                    <a href="#about" class="nav-item active">
+                        <span class="nav-indicator"></span>
+                        <span class="nav-text">HAKKIMDA</span>
+                    </a>
+                    <a href="#skills" class="nav-item">
+                        <span class="nav-indicator"></span>
+                        <span class="nav-text">YETENEKLER</span>
+                    </a>
+                    <a href="#projects" class="nav-item">
+                        <span class="nav-indicator"></span>
+                        <span class="nav-text">PROJELER</span>
+                    </a>
+                    <a href="#contact" class="nav-item">
+                        <span class="nav-indicator"></span>
+                        <span class="nav-text">İLETİŞİM</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Social Links & Footer -->
+            <div class="social-links">
+                <a href="https://github.com" target="_blank" class="social-icon" aria-label="GitHub">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="social-icon" aria-label="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                </a>
+                <a href="https://pointlessp.itch.io" target="_blank" class="social-icon" aria-label="Itch.io">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Right Content Area -->
+        <main class="content">
+            
+            <!-- About Section -->
+            <section id="about">
+                <div class="section-header">
+                    <span class="section-number">01 //</span>
+                    <h2 class="section-title">Hakkımda</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="section-body">
+                    <p class="lead-paragraph">
+                        Merhaba! Ben <span class="highlight">Zeynep Özyoncacı</span>, İstanbul Beykent Üniversitesi’nde <span class="highlight">Yazılım Mühendisliği 4. sınıf öğrencisiyim.</span> Yazılımla tanıştığım ilk günden beri beni en çok etkileyen şey, birkaç satır kodun hayal ettiğim bir fikri gerçeğe dönüştürebilmesi oldu.
+                    </p>
+                    <p class="paragraph">
+                        Zamanla bu ilgi, sadece "nasıl çalışır" merakından çıkıp kendi dünyalarımı yaratma isteğine dönüştü. Bu yüzden oyun geliştirme benim için bir hobiden fazlası — hem teknik hem duygusal bir ifade biçimi. Özellikle hikâye anlatımı, duygusal atmosfer ve karakter derinliği içeren projelerde kendimi buluyorum. Kodun, bir karakterin acısını ya da umut duygusunu hissettirebileceği fikri beni her zaman büyülemiştir.
+                    </p>
+                    <p class="paragraph">
+                        Teknik tarafta <span class="highlight-accent">C++, Java ve C#</span> dillerini aktif olarak kullanıyorum. Şu anda özellikle <span class="highlight">Godot Engine</span> üzerinde 3D ve 2D oyun prototipleri geliştiriyorum. Ayrıca mobil uygulama geliştirme, yapay zekâ ve veri analitiği konularında da kendimi sürekli geliştiriyorum.
+                    </p>
+                    <p class="paragraph">
+                        Bir gün kendi oyun şirketimi kurup, hem teknik açıdan sağlam hem de duygusal yönü güçlü hikâyeler anlatan oyunlar üretmek istiyorum. Oyuncuların sadece eğlenmediği, aynı zamanda düşündüğü ve hissettiği yapımlar oluşturmak benim uzun vadeli hedefim.
+                    </p>
+                    <p class="paragraph">
+                        Boş zamanlarımda yeni oyun fikirleri yazar, mini projeler dener veya farklı framework’lerle uğraşırım. Bu portfolyoda ise; öğrendiklerimi, geliştirdiğim projeleri, hata çözümlerini ve yazılım yolculuğumun perde arkasını paylaşmayı planlıyorum.
+                    </p>
+                    <p class="paragraph" style="margin-top: 30px;">
+                        Kodlamanın dışında çizim yapmaktan, dijital sanat araçlarını keşfetmekten ve kendi tasarımlarımı geliştirmem için bana ilham veren hikaye odaklı oyunları analiz etmekten hoşlanıyorum.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
+            <section id="skills">
+                <div class="section-header">
+                    <span class="section-number">02 //</span>
+                    <h2 class="section-title">Yetenekler</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="section-body">
+                    
+                    <div class="skills-grid">
+                        <!-- Languages Card -->
+                        <div class="skills-card">
+                            <h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                                Programlama Dilleri
+                            </h3>
+                            <div class="badges-list">
+                                <span class="skill-badge">C++</span>
+                                <span class="skill-badge">Java</span>
+                                <span class="skill-badge">C#</span>
+                                <span class="skill-badge">Python</span>
+                            </div>
+                        </div>
+
+                        <!-- Engines Card -->
+                        <div class="skills-card">
+                            <h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+                                Oyun Motorları
+                            </h3>
+                            <div class="badges-list">
+                                <span class="skill-badge">Godot Engine (2D/3D)</span>
+                                <span class="skill-badge">Unity</span>
+                            </div>
+                        </div>
+
+                        <!-- Backend/DB Card -->
+                        <div class="skills-card">
+                            <h3>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+                                Veritabanı & Mimari
+                            </h3>
+                            <div class="badges-list">
+                                <span class="skill-badge">SQL</span>
+                                <span class="skill-badge">MySQL</span>
+                                <span class="skill-badge">SQLite</span>
+                                <span class="skill-badge">Spring Boot</span>
+                                <span class="skill-badge">MVC Mimari</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Currently Learning Section -->
+                    <div class="learning-box">
+                        <h3>Şu Anda Nelerle İlgileniyorum?</h3>
+                        <ul class="learning-list">
+                            <li class="learning-item">2D ve 3D oyunlar için <span class="highlight">Godot</span> becerilerimi ve mekanik üretimimi geliştiriyorum.</li>
+                            <li class="learning-item">Python kullanarak <span class="highlight">Makine Öğrenimi</span> ve veri analitiği temellerini keşfediyorum.</li>
+                            <li class="learning-item">Kişisel uygulama olarak pratik amaçlı küçük ölçekli <span class="highlight">Java</span> mobil uygulamaları geliştiriyorum.</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects">
+                <div class="section-header">
+                    <span class="section-number">03 //</span>
+                    <h2 class="section-title">Projelerim</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="section-body">
+                    <div class="projects-grid">
+                        
+                        <!-- Project 1: Wobble On The Edge -->
+                        <div class="project-card">
+                            <div class="project-visual">
+                                <iframe 
+                                    src="https://www.youtube.com/embed/uOXXDG5DK4c?si=atZfDeoFaQjyTRCQ" 
+                                    title="Wobble On The Edge Trailer" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                    allowfullscreen>
+                                </iframe>
+                            </div>
+                            <div class="project-content">
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="project-tag">Godot</span>
+                                        <span class="project-tag">Game Jam</span>
+                                        <span class="project-tag">3D Physics</span>
+                                    </div>
+                                    <h3>Wobble On The Edge</h3>
+                                    <p class="project-desc">ITU Jam kapsamında ekiple yaptığımız bir projedir. 3 seviyeden oluşan, fizik tabanlı denge konusu üzerine kurulu Godot Engine ile geliştirdiğimiz eğlenceli bir jam oyunudur.</p>
+                                </div>
+                                <a href="https://pointlessp.itch.io/wobble-on-the-edge" class="project-link" target="_blank">
+                                    Oyunu İncele 
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project 2: Lumi ile Öğren -->
+                        <div class="project-card">
+                            <div class="project-visual">
+                                <div class="project-image-fallback" style="background: linear-gradient(135deg, #131a26, #090e15); display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; position: relative; overflow: hidden;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.7; z-index: 1;"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                                    <div style="position: absolute; font-family: var(--font-mono); font-size: 6.5rem; font-weight: 800; color: rgba(255, 255, 255, 0.015); bottom: -20px; right: -10px; pointer-events: none; user-select: none;">LUMI</div>
+                                </div>
+                            </div>
+                            <div class="project-content">
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="project-tag">Java</span>
+                                        <span class="project-tag">Eğitim</span>
+                                        <span class="project-tag">Final Projesi</span>
+                                    </div>
+                                    <h3>Lumi ile Öğren</h3>
+                                    <p class="project-desc">Mezuniyet projemiz olarak geliştirmekte olduğumuz interaktif bir Eğitim Projesidir. Özellikle görsel ve uygulama temelli öğrenme süreçlerinde kullanıcı deneyimini iyileştirmeyi amaçlamaktadır.</p>
+                                </div>
+                                <span class="project-link" style="color: var(--text-muted); cursor: default;">
+                                    Geliştirme Aşamasında
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Project 3: E-Ticaret Uygulaması -->
+                        <div class="project-card">
+                            <div class="project-visual">
+                                <div class="project-image-fallback" style="background: linear-gradient(135deg, #0f1816, #070d0c); display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; position: relative; overflow: hidden;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.7; z-index: 1;"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path></svg>
+                                    <div style="position: absolute; font-family: var(--font-mono); font-size: 6.5rem; font-weight: 800; color: rgba(255, 255, 255, 0.015); bottom: -20px; right: -10px; pointer-events: none; user-select: none;">TEST</div>
+                                </div>
+                            </div>
+                            <div class="project-content">
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="project-tag">Spring Boot</span>
+                                        <span class="project-tag">Selenium</span>
+                                        <span class="project-tag">JUnit 5</span>
+                                        <span class="project-tag">MockMVC</span>
+                                    </div>
+                                    <h3>E-Ticaret Test Otomasyonlu Platform</h3>
+                                    <p class="project-desc">Spring Boot ve Java kullanılarak geliştirilen, güvenli alışveriş akışlarının test otomasyonunu Selenium, Suite, MockMVCWeb ve JUnit 5 kullanarak gerçekleştirdiğimiz e-ticaret altyapısı.</p>
+                                </div>
+                                <a href="#" class="project-link">
+                                    Kodları İncele
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Project 4: The Guest List -->
+                        <div class="project-card">
+                            <div class="project-visual">
+                                <div class="project-image-fallback" style="background: linear-gradient(135deg, #1b121e, #0e0910); display: flex; align-items: center; justify-content: center; height: 100%; width: 100%; position: relative; overflow: hidden;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.7; z-index: 1;"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                                    <div style="position: absolute; font-family: var(--font-mono); font-size: 6.5rem; font-weight: 800; color: rgba(255, 255, 255, 0.015); bottom: -20px; right: -10px; pointer-events: none; user-select: none;">GGJ</div>
+                                </div>
+                            </div>
+                            <div class="project-content">
+                                <div class="project-info">
+                                    <div class="project-tags">
+                                        <span class="project-tag">Unity</span>
+                                        <span class="project-tag">Global Game Jam</span>
+                                        <span class="project-tag">Puzzle</span>
+                                    </div>
+                                    <h3>The Guest List</h3>
+                                    <p class="project-desc">2026 yılında GGJ kapsamında Unity oyun motoru ile geliştirdiğimiz, oyuncuyu gizemli bir atmosferde seçimler yapmaya yönlendiren bulmaca ve hikaye odaklı oyun projesi.</p>
+                                </div>
+                                <a href="https://globalgamejam.org/games/2026/guest-list-3" class="project-link" target="_blank">
+                                    Projeyi İncele
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact">
+                <div class="section-header">
+                    <span class="section-number">04 //</span>
+                    <h2 class="section-title">İletişim</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="section-body">
+                    <div class="contact-box">
+                        <p>Benimle iletişime geçmek, oyun projeleri, staj/iş imkanları veya teknik konularda işbirliği yapmak isterseniz aşağıdaki e-posta adresimden ulaşabilirsiniz.</p>
+                        
+                        <div class="email-copy-wrapper">
+                            <span class="email-text">zeynepozyoncaci@info.com</span>
+                            <button class="copy-btn" onclick="copyEmail()">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                <span class="copy-btn-text">Adresi Kopyala</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+    </div>
+
+    <!-- JavaScript logic -->
+    <script>
+        // Copy email to clipboard function
+        function copyEmail() {
+            const email = 'zeynepozyoncaci@info.com';
+            navigator.clipboard.writeText(email).then(() => {
+                const copyBtnText = document.querySelector('.copy-btn-text');
+                const originalText = copyBtnText.innerText;
+                copyBtnText.innerText = 'Kopyalandı!';
+                
+                setTimeout(() => {
+                    copyBtnText.innerText = originalText;
+                }, 2000);
+            }).catch(err => {
+                console.error('Panoya kopyalama başarısız oldu: ', err);
+            });
+        }
+
+        // Scroll Spy navigation highlight
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            // Smooth scrolling navigation click
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = item.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Intersection Observer scroll listener
+            const observerOptions = {
+                root: null,
+                rootMargin: '-30% 0px -50% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const currentId = entry.target.getAttribute('id');
+                        navItems.forEach(item => {
+                            const href = item.getAttribute('href');
+                            if (href === `#${currentId}`) {
+                                item.classList.add('active');
+                            } else {
+                                item.classList.remove('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
